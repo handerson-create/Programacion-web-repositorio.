@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Números Primos — MathWeb</title>
+  <meta name="description" content="Verificador de seguridad y generador RSA usando números primos." />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="prime-page">
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="../index.html" class="nav-logo">Math<span>Web</span></a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Inicio</a></li>
+    <li class="nav-dropdown">
+      <a href="#" class="active">Números Primos ▾</a>
+      <div class="dropdown-menu">
+        <a href="#clave">🔐 Verificador de Clave <span class="tag tag-prime">Seguridad</span></a>
+        <a href="#rsa">🧮 Generador RSA <span class="tag tag-prime">Cifrado</span></a>
+      </div>
+    </li>
+    <li class="nav-dropdown">
+      <a href="#">Fibonacci ▾</a>
+      <div class="dropdown-menu">
+        <a href="fibonacci.html#ahorro">💰 Ahorro Progresivo <span class="tag tag-fib">Finanzas</span></a>
+        <a href="fibonacci.html#poblacion">🐇 Crecimiento Poblacional <span class="tag tag-fib">Biología</span></a>
+      </div>
+    </li>
+    <li class="nav-dropdown">
+      <a href="#">Combinado ▾</a>
+      <div class="dropdown-menu">
+        <a href="combinado.html#explorer">🔍 Explorador F+P <span class="tag tag-combo">Análisis</span></a>
+        <a href="combinado.html#golden">🌀 Espiral Áurea Prima <span class="tag tag-combo">Geometría</span></a>
+      </div>
+    </li>
+  </ul>
+  <button class="hamburger" aria-label="Menú"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu">
+  <a href="../index.html">🏠 Inicio</a>
+  <div class="mob-section">Números Primos</div>
+  <a href="#clave">🔐 Verificador de Clave</a>
+  <a href="#rsa">🧮 Generador RSA</a>
+  <div class="mob-section">Fibonacci</div>
+  <a href="fibonacci.html#ahorro">💰 Ahorro Progresivo</a>
+  <a href="fibonacci.html#poblacion">🐇 Crecimiento Poblacional</a>
+  <div class="mob-section">Combinado</div>
+  <a href="combinado.html#explorer">🔍 Explorador F+P</a>
+  <a href="combinado.html#golden">🌀 Espiral Áurea Prima</a>
+</div>
+
+<div class="page-wrapper">
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <h1>🔐 Números <span style="color:var(--prime-color)">Primos</span></h1>
+    <p>Los guardianes invisibles de la seguridad digital. Descubre cómo estos números especiales protegen contraseñas, transacciones bancarias y comunicaciones cifradas.</p>
+    <div class="accent-bar ab-prime"></div>
+  </div>
+
+  <!-- CONTEXT SECTION -->
+  <section class="section">
+    <p class="sec-sub reveal">¿Por qué importan?</p>
+    <h2 class="sec-title reveal">El poder de los números indivisibles</h2>
+    <div class="concept-grid">
+      <div class="concept-card cc-prime reveal">
+        <div class="cc-icon">🔑</div>
+        <h3>Definición</h3>
+        <p>Un número primo es aquel mayor que 1 que solo puede dividirse exactamente entre 1 y él mismo. El 7 es primo: solo 1×7. El 6 no: 2×3=6.</p>
+      </div>
+      <div class="concept-card cc-prime reveal">
+        <div class="cc-icon">🌐</div>
+        <h3>En Internet</h3>
+        <p>Cada vez que ves "https://" tu navegador usa cifrado basado en primos enormes (cientos de dígitos). Factorizar su producto es computacionalmente inviable.</p>
+      </div>
+      <div class="concept-card cc-prime reveal">
+        <div class="cc-icon">💳</div>
+        <h3>En Finanzas</h3>
+        <p>Las tarjetas de crédito, transferencias bancarias y firmas digitales dependen del Teorema Fundamental de la Aritmética y la dificultad de factorizar números primos grandes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP SECTION -->
+  <div class="app-section">
+    <div class="app-inner">
+
+      <!-- APP 1: VERIFICADOR DE CLAVE -->
+      <div class="app-card reveal" id="clave">
+        <div class="app-card-header">
+          <span class="ach-num">01</span>
+          <div class="ach-info">
+            <h2>🔐 Verificador de Seguridad de Clave</h2>
+            <p>Determina si tu código numérico es primo y evalúa su nivel de seguridad criptográfica</p>
+          </div>
+          <div class="dot dot-prime"></div>
+        </div>
+        <div class="app-card-body">
+          <div class="app-context">
+            <span class="ctx-title">Problema real</span>
+            <p>En sistemas de seguridad, los códigos numéricos primos son preferibles porque su estructura matemática los hace más difíciles de adivinar mediante ataques de factorización. Un número compuesto puede descomponerse en factores, lo que revela patrones explotables.</p>
+            <div class="algo-box ab-p">
+              <strong>Algoritmo de detección:</strong><br/>
+              Para cada divisor i desde 2 hasta √n:<br/>
+              &nbsp;&nbsp;Si n % i === 0 → NO es primo<br/>
+              Si ninguno divide → ES primo<br/>
+              Complejidad: O(√n)
+            </div>
+            <p style="margin-top:1rem;">Esta verificación replica el proceso que usan los sistemas de autenticación para validar que una clave cumple propiedades criptográficas básicas.</p>
+          </div>
+          <div class="app-interactive">
+            <span class="ctx-title">Simulador interactivo</span>
+            <div class="form-group">
+              <label for="clave-num">Número a verificar</label>
+              <input type="number" id="clave-num" placeholder="Ej: 9973" min="2" max="999999" />
+            </div>
+            <div class="form-group">
+              <label for="clave-context">Contexto de uso</label>
+              <select id="clave-context">
+                <option value="pin">PIN bancario</option>
+                <option value="acceso">Código de acceso</option>
+                <option value="cifrado">Clave de cifrado</option>
+                <option value="hash">Parámetro hash</option>
+              </select>
+            </div>
+            <button class="btn btn-prime btn-full" onclick="verificarClave()">🔍 Analizar clave</button>
+
+            <div class="result-box" id="clave-result">
+              <span class="r-label">Análisis de seguridad</span>
+              <span style="color:var(--text3);font-size:.82rem;">Ingresa un número para analizar…</span>
+            </div>
+
+            <div id="clave-stats" style="display:none;">
+              <div class="stats-row">
+                <div class="stat-item">
+                  <span class="stat-value" id="cs-divisors" style="color:var(--prime-color)">—</span>
+                  <span class="stat-label">Divisores</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-value" id="cs-nivel" style="color:var(--gold)">—</span>
+                  <span class="stat-label">Nivel</span>
+                </div>
+              </div>
+              <div class="progress-wrap" style="margin-top:1rem;">
+                <div class="progress-labels"><span>Seguridad criptográfica</span><span id="cs-pct">0%</span></div>
+                <div class="progress-bar"><div class="progress-fill pf-prime" id="cs-fill"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- APP 2: GENERADOR RSA SIMPLIFICADO -->
+      <div class="app-card reveal" id="rsa">
+        <div class="app-card-header">
+          <span class="ach-num">02</span>
+          <div class="ach-info">
+            <h2>🧮 Simulador de Cifrado RSA</h2>
+            <p>Genera un par de claves RSA simplificado y cifra/descifra mensajes numéricos usando primos</p>
+          </div>
+          <div class="dot dot-prime"></div>
+        </div>
+        <div class="app-card-body">
+          <div class="app-context">
+            <span class="ctx-title">Problema real</span>
+            <p>RSA (Rivest–Shamir–Adleman) es el algoritmo de cifrado más usado en el mundo. Funciona eligiendo dos números primos grandes p y q, calculando n = p×q. La seguridad se basa en que factorizar n es extremadamente difícil.</p>
+            <div class="algo-box ab-p">
+              <strong>RSA simplificado:</strong><br/>
+              1. Elegir primos p y q<br/>
+              2. n = p × q (módulo)<br/>
+              3. φ(n) = (p-1)(q-1)<br/>
+              4. Clave pública e: mcd(e, φ(n)) = 1<br/>
+              5. Clave privada d: e×d ≡ 1 (mod φ(n))<br/>
+              6. Cifrar: c = m^e mod n<br/>
+              7. Descifrar: m = c^d mod n
+            </div>
+            <p style="margin-top:1rem;">Este simulador usa primos pequeños para ilustrar el concepto. En producción, RSA usa primos de 2048+ bits.</p>
+          </div>
+          <div class="app-interactive">
+            <span class="ctx-title">Generador RSA educativo</span>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">
+              <div class="form-group">
+                <label for="rsa-p">Primo p</label>
+                <select id="rsa-p">
+                  <option value="5">5</option>
+                  <option value="7">7</option>
+                  <option value="11">11</option>
+                  <option value="13" selected>13</option>
+                  <option value="17">17</option>
+                  <option value="19">19</option>
+                  <option value="23">23</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="rsa-q">Primo q</label>
+                <select id="rsa-q">
+                  <option value="5">5</option>
+                  <option value="7" selected>7</option>
+                  <option value="11">11</option>
+                  <option value="13">13</option>
+                  <option value="17">17</option>
+                  <option value="19">19</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="rsa-msg">Mensaje (número entre 2 y n-1)</label>
+              <input type="number" id="rsa-msg" placeholder="Ej: 5" min="2" max="200" value="5" />
+            </div>
+            <button class="btn btn-prime btn-full" onclick="simularRSA()">🔒 Generar claves y cifrar</button>
+            <div class="result-box" id="rsa-result" style="min-height:110px;">
+              <span class="r-label">Resultado RSA</span>
+              <span style="color:var(--text3);font-size:.82rem;">Selecciona dos primos distintos y un mensaje…</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- .app-inner -->
+  </div><!-- .app-section -->
+
+  <!-- CONCLUSION -->
+  <section class="section">
+    <p class="sec-sub reveal">Para reflexionar</p>
+    <h2 class="sec-title reveal">Conclusión</h2>
+    <div class="concept-card reveal" style="max-width:700px;border-left:3px solid var(--prime-color);border-top:none;border-radius:0 var(--radius) var(--radius) 0;">
+      <p style="color:var(--text2);font-size:.93rem;line-height:1.8;">Los números primos no son solo curiosidades matemáticas: son la <strong style="color:var(--text)">infraestructura invisible</strong> de la economía digital global. Cada transacción bancaria, cada mensaje cifrado, cada contraseña segura usa, directa o indirectamente, la propiedad fundamental de estos números. Entenderlos es entender cómo funciona la confianza en el mundo moderno.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">Math<span>Web</span></div>
+    <div class="footer-links">
+      <a href="../index.html">Inicio</a>
+      <a href="primos.html">Números Primos</a>
+      <a href="fibonacci.html">Fibonacci</a>
+      <a href="combinado.html">Combinado</a>
+    </div>
+    <p>Desafío Web 2025 · Fibonacci & Números Primos aplicados al mundo real</p>
+  </footer>
+</div>
+
+<script src="../js/global.js"></script>
+<script>
+// ── APP 1: VERIFICADOR DE CLAVE ─────────────────────────────
+function verificarClave() {
+  const n = parseInt(document.getElementById('clave-num').value);
+  const ctx = document.getElementById('clave-context').value;
+  const box = document.getElementById('clave-result');
+  const statsDiv = document.getElementById('clave-stats');
+
+  if (!n || n < 2) {
+    box.innerHTML = '<span class="r-label">Error</span><span class="r-neg">Ingresa un número válido mayor a 1.</span>';
+    statsDiv.style.display = 'none';
+    return;
+  }
+
+  const prime = isPrime(n);
+  const factors = [];
+  for (let i = 1; i <= n; i++) if (n % i === 0) factors.push(i);
+
+  const ctxLabels = { pin:'PIN bancario', acceso:'Código de acceso', cifrado:'Clave de cifrado', hash:'Parámetro hash' };
+  const nivel = prime ? (n > 1000 ? 'ALTO' : n > 100 ? 'MEDIO' : 'BAJO') : 'INSEGURO';
+  const pct   = prime ? (n > 1000 ? 92 : n > 100 ? 68 : 42) : 15;
+  const color  = prime ? (pct > 80 ? '#4ade80' : 'var(--gold)') : 'var(--prime-color)';
+
+  box.innerHTML = `
+    <span class="r-label">Análisis: ${ctxLabels[ctx]}</span>
+    <span class="r-big" style="color:${color}">${prime ? '✓ NÚMERO PRIMO — Seguro para uso criptográfico' : '✗ NO ES PRIMO — No recomendado como clave'}</span>
+    <div style="margin-top:.6rem;font-size:.77rem;color:var(--text3);">
+      Divisores (${factors.length}): <span style="color:var(--text2)">${factors.slice(0,8).join(', ')}${factors.length > 8 ? '…' : ''}</span>
+    </div>
+    ${!prime ? `<div style="margin-top:.4rem;font-size:.75rem;color:var(--prime-color);">⚠️ Factorizable: ${factors.filter(f => f>1 && f<n).slice(0,4).join(' × ')}</div>` : ''}
+  `;
+
+  document.getElementById('cs-divisors').textContent = factors.length;
+  document.getElementById('cs-nivel').textContent = nivel;
+  document.getElementById('cs-pct').textContent = pct + '%';
+  statsDiv.style.display = 'block';
+  setProgress('cs-fill', pct);
+  showToast(prime ? `✓ ${n} es primo — Nivel ${nivel}` : `✗ ${n} no es primo`);
+}
+
+// ── APP 2: RSA SIMULADOR ────────────────────────────────────
+function mcd(a, b) { while (b) { [a, b] = [b, a % b]; } return a; }
+function modExp(base, exp, mod) {
+  let result = 1n; base = BigInt(base) % BigInt(mod); exp = BigInt(exp); mod = BigInt(mod);
+  while (exp > 0n) {
+    if (exp % 2n === 1n) result = result * base % mod;
+    exp = exp / 2n; base = base * base % mod;
+  }
+  return Number(result);
+}
+function modInverse(e, phi) {
+  let [old_r, r] = [e, phi]; let [old_s, s] = [1, 0];
+  while (r !== 0) {
+    const q = Math.floor(old_r / r);
+    [old_r, r] = [r, old_r - q * r];
+    [old_s, s] = [s, old_s - q * s];
+  }
+  return ((old_s % phi) + phi) % phi;
+}
+
+function simularRSA() {
+  const p = parseInt(document.getElementById('rsa-p').value);
+  const q = parseInt(document.getElementById('rsa-q').value);
+  const m = parseInt(document.getElementById('rsa-msg').value);
+  const box = document.getElementById('rsa-result');
+
+  if (p === q) { box.innerHTML = '<span class="r-label">Error</span><span class="r-neg">p y q deben ser primos distintos.</span>'; return; }
+
+  const n = p * q;
+  const phi = (p - 1) * (q - 1);
+
+  if (m >= n || m < 2) {
+    box.innerHTML = `<span class="r-label">Error</span><span class="r-neg">El mensaje debe estar entre 2 y ${n - 1} (n-1).</span>`;
+    return;
+  }
+
+  // Encontrar e
+  let e = 3;
+  while (e < phi && mcd(e, phi) !== 1) e += 2;
+  const d = modInverse(e, phi);
+
+  const cifrado = modExp(m, e, n);
+  const descifrado = modExp(cifrado, d, n);
+
+  box.innerHTML = `
+    <span class="r-label">Resultado RSA (p=${p}, q=${q})</span>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.5rem;font-size:.78rem;">
+      <div><span style="color:var(--text3)">n = p×q</span><br/><strong style="color:var(--gold)">${n}</strong></div>
+      <div><span style="color:var(--text3)">φ(n) = (p-1)(q-1)</span><br/><strong style="color:var(--gold)">${phi}</strong></div>
+      <div><span style="color:var(--text3)">Clave pública e</span><br/><strong style="color:var(--fib-color)">${e}</strong></div>
+      <div><span style="color:var(--text3)">Clave privada d</span><br/><strong style="color:var(--prime-color)">${d}</strong></div>
+      <div><span style="color:var(--text3)">Mensaje original</span><br/><strong style="color:var(--text)">${m}</strong></div>
+      <div><span style="color:var(--text3)">Mensaje cifrado</span><br/><strong style="color:var(--combo-color)">${cifrado}</strong></div>
+    </div>
+    <div style="margin-top:.65rem;font-size:.78rem;color:${descifrado === m ? '#4ade80':'var(--prime-color)'};">
+      ${descifrado === m ? '✓ Descifrado correcto: '+descifrado : '✗ Error de descifrado: '+descifrado}
+    </div>
+  `;
+  showToast(`RSA: ${m} → cifrado: ${cifrado} → descifrado: ${descifrado}`);
+}
+
+document.getElementById('clave-num').addEventListener('keydown', e => { if (e.key === 'Enter') verificarClave(); });
+</script>
+</body>
+</html>

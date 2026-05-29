@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fibonacci — MathWeb</title>
+  <meta name="description" content="Ahorro progresivo y crecimiento poblacional con la serie de Fibonacci." />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="fib-page">
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="../index.html" class="nav-logo">Math<span>Web</span></a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Inicio</a></li>
+    <li class="nav-dropdown">
+      <a href="#">Números Primos ▾</a>
+      <div class="dropdown-menu">
+        <a href="primos.html#clave">🔐 Verificador de Clave <span class="tag tag-prime">Seguridad</span></a>
+        <a href="primos.html#rsa">🧮 Generador RSA <span class="tag tag-prime">Cifrado</span></a>
+      </div>
+    </li>
+    <li class="nav-dropdown">
+      <a href="#" class="active">Fibonacci ▾</a>
+      <div class="dropdown-menu">
+        <a href="#ahorro">💰 Ahorro Progresivo <span class="tag tag-fib">Finanzas</span></a>
+        <a href="#poblacion">🐇 Crecimiento Poblacional <span class="tag tag-fib">Biología</span></a>
+      </div>
+    </li>
+    <li class="nav-dropdown">
+      <a href="#">Combinado ▾</a>
+      <div class="dropdown-menu">
+        <a href="combinado.html#explorer">🔍 Explorador F+P <span class="tag tag-combo">Análisis</span></a>
+        <a href="combinado.html#golden">🌀 Espiral Áurea Prima <span class="tag tag-combo">Geometría</span></a>
+      </div>
+    </li>
+  </ul>
+  <button class="hamburger" aria-label="Menú"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu">
+  <a href="../index.html">🏠 Inicio</a>
+  <div class="mob-section">Números Primos</div>
+  <a href="primos.html#clave">🔐 Verificador de Clave</a>
+  <a href="primos.html#rsa">🧮 Generador RSA</a>
+  <div class="mob-section">Fibonacci</div>
+  <a href="#ahorro">💰 Ahorro Progresivo</a>
+  <a href="#poblacion">🐇 Crecimiento Poblacional</a>
+  <div class="mob-section">Combinado</div>
+  <a href="combinado.html#explorer">🔍 Explorador F+P</a>
+  <a href="combinado.html#golden">🌀 Espiral Áurea Prima</a>
+</div>
+
+<div class="page-wrapper">
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <h1>🌿 Serie de <span style="color:var(--fib-color)">Fibonacci</span></h1>
+    <p>La secuencia que la naturaleza usa para crecer eficientemente. Desde pétalos de girasol hasta estrategias de ahorro, Fibonacci aparece donde menos lo esperas.</p>
+    <div class="accent-bar ab-fib"></div>
+  </div>
+
+  <!-- CONTEXT -->
+  <section class="section">
+    <p class="sec-sub reveal">La secuencia universal</p>
+    <h2 class="sec-title reveal">0 · 1 · 1 · 2 · 3 · 5 · 8 · 13 · 21 · 34…</h2>
+    <div class="concept-grid">
+      <div class="concept-card cc-fib reveal">
+        <div class="cc-icon">📐</div>
+        <h3>La Razón Áurea φ</h3>
+        <p>Al dividir términos consecutivos de Fibonacci, el resultado se aproxima a φ ≈ 1.618 (Phi). Esta proporción aparece en el Partenón, la Mona Lisa y las conchas de nautilo.</p>
+      </div>
+      <div class="concept-card cc-fib reveal">
+        <div class="cc-icon">🌸</div>
+        <h3>En la Naturaleza</h3>
+        <p>Los girasoles tienen 34 y 55 espirales, los piñones de pino 8 y 13, los pétalos de rosas siguen la secuencia. La naturaleza usa Fibonacci para empaquetar semillas de forma óptima.</p>
+      </div>
+      <div class="concept-card cc-fib reveal">
+        <div class="cc-icon">💹</div>
+        <h3>En Finanzas</h3>
+        <p>El análisis técnico bursátil usa "retrocesos de Fibonacci" (38.2%, 61.8%) para predecir niveles de soporte y resistencia. Es una herramienta estándar en el trading profesional.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPS -->
+  <div class="app-section">
+    <div class="app-inner">
+
+      <!-- APP 1: AHORRO PROGRESIVO -->
+      <div class="app-card reveal" id="ahorro">
+        <div class="app-card-header">
+          <span class="ach-num">01</span>
+          <div class="ach-info">
+            <h2>💰 Plan de Ahorro Fibonacci</h2>
+            <p>Calcula un plan de ahorro donde cada depósito sigue la serie de Fibonacci</p>
+          </div>
+          <div class="dot dot-fib"></div>
+        </div>
+        <div class="app-card-body">
+          <div class="app-context">
+            <span class="ctx-title">Problema real</span>
+            <p>Una persona quiere ahorrar dinero pero le resulta difícil comprometerse con cuotas fijas. La estrategia Fibonacci propone empezar con un monto pequeño y aumentar gradualmente, haciendo el hábito más sostenible psicológicamente.</p>
+            <div class="algo-box ab-f">
+              <strong>Algoritmo Fibonacci sin vectores:</strong><br/>
+              let a = 0, b = base;<br/>
+              for (mes de 1 a n):<br/>
+              &nbsp;&nbsp;ahorro_mes = a + b;<br/>
+              &nbsp;&nbsp;total += ahorro_mes;<br/>
+              &nbsp;&nbsp;a = b; b = ahorro_mes;
+            </div>
+            <p style="margin-top:1rem;">El monto base define la "unidad" de ahorro. Con base Bs. 10, los depósitos serían: 10, 10, 20, 30, 50, 80, 130… permitiendo un crecimiento orgánico adaptado a cada persona.</p>
+          </div>
+          <div class="app-interactive">
+            <span class="ctx-title">Calculadora de ahorro</span>
+            <div class="form-group">
+              <label for="aho-meses">Número de meses</label>
+              <input type="number" id="aho-meses" placeholder="Ej: 12" min="2" max="24" value="12" />
+            </div>
+            <div class="form-group">
+              <label for="aho-base">Monto base (Bs.)</label>
+              <input type="number" id="aho-base" placeholder="Ej: 50" min="1" max="10000" value="50" />
+            </div>
+            <div class="form-group">
+              <label for="aho-meta">Meta de ahorro (Bs.) — opcional</label>
+              <input type="number" id="aho-meta" placeholder="Ej: 5000" min="0" />
+            </div>
+            <button class="btn btn-fib btn-full" onclick="calcularAhorro()">📊 Calcular plan</button>
+
+            <div class="result-box" id="aho-result">
+              <span class="r-label">Resumen del plan</span>
+              <span style="color:var(--text3);font-size:.82rem;">Configura tu plan y presiona calcular…</span>
+            </div>
+            <div id="aho-table-wrap" style="display:none;overflow-x:auto;max-height:260px;overflow-y:auto;margin-top:.5rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- APP 2: CRECIMIENTO POBLACIONAL -->
+      <div class="app-card reveal" id="poblacion">
+        <div class="app-card-header">
+          <span class="ach-num">02</span>
+          <div class="ach-info">
+            <h2>🐇 Simulador de Crecimiento Poblacional</h2>
+            <p>El modelo original de Fibonacci: conejos, bacterias o cualquier especie de reproducción simple</p>
+          </div>
+          <div class="dot dot-fib"></div>
+        </div>
+        <div class="app-card-body">
+          <div class="app-context">
+            <span class="ctx-title">Problema real</span>
+            <p>En 1202, Leonardo Fibonacci describió el crecimiento de una colonia de conejos: si cada pareja tarda un mes en madurar y otro en reproducirse, el número de parejas sigue exactamente la secuencia de Fibonacci. Este modelo se usa hoy en biología para proyectar poblaciones simples.</p>
+            <div class="algo-box ab-f">
+              <strong>Modelo de Fibonacci (Fibonacci, 1202):</strong><br/>
+              Mes 1: 1 pareja (recién nacida)<br/>
+              Mes 2: 1 pareja (madura, sin reproducir)<br/>
+              Mes n: F(n-1) + F(n-2) parejas<br/>
+              Cada par del mes n-2 tiene una cría nueva.
+            </div>
+            <p style="margin-top:1rem;">La tasa de crecimiento converge a φ ≈ 1.618, lo que significa que la población crece aproximadamente un 61.8% cada período. Esto es la razón áurea como fenómeno biológico.</p>
+          </div>
+          <div class="app-interactive">
+            <span class="ctx-title">Simulador poblacional</span>
+            <div class="form-group">
+              <label for="pob-etapas">Número de etapas (meses/generaciones)</label>
+              <input type="number" id="pob-etapas" placeholder="Ej: 15" min="2" max="30" value="15" />
+            </div>
+            <div class="form-group">
+              <label for="pob-especie">Especie a simular</label>
+              <select id="pob-especie">
+                <option value="conejo">🐇 Conejos (modelo clásico)</option>
+                <option value="bacteria">🦠 Bacterias (división binaria adaptada)</option>
+                <option value="abeja">🐝 Abejas (árbol genealógico del macho)</option>
+                <option value="planta">🌿 Brotes de planta</option>
+              </select>
+            </div>
+            <button class="btn btn-fib btn-full" onclick="simularPoblacion()">🔬 Simular crecimiento</button>
+
+            <div class="result-box" id="pob-result">
+              <span class="r-label">Proyección de población</span>
+              <span style="color:var(--text3);font-size:.82rem;">Configura los parámetros y simula…</span>
+            </div>
+            <div id="pob-chips" class="chip-wrap" style="margin-top:.5rem;"></div>
+            <div id="pob-stats" style="display:none;">
+              <div class="stats-row">
+                <div class="stat-item">
+                  <span class="stat-value" id="pob-final" style="color:var(--fib-color)">—</span>
+                  <span class="stat-label">Población final</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-value" id="pob-ratio" style="color:var(--gold)">—</span>
+                  <span class="stat-label">Razón de crecim.</span>
+                </div>
+              </div>
+              <div class="progress-wrap" style="margin-top:.8rem;">
+                <div class="progress-labels"><span>Convergencia a φ</span><span id="pob-phi-pct"></span></div>
+                <div class="progress-bar"><div class="progress-fill pf-fib" id="pob-fill"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CONCLUSION -->
+  <section class="section">
+    <p class="sec-sub reveal">Reflexión final</p>
+    <h2 class="sec-title reveal">Conclusión</h2>
+    <div class="concept-card reveal" style="max-width:700px;border-left:3px solid var(--fib-color);border-top:none;border-radius:0 var(--radius) var(--radius) 0;">
+      <p style="color:var(--text2);font-size:.93rem;line-height:1.8;">Fibonacci no inventó su secuencia: la <strong style="color:var(--text)">descubrió en la naturaleza</strong>. La evolución encontró que crecer según esta proporción es eficiente: maximiza el empaquetado de semillas, optimiza el ángulo de hojas para captar luz y permite el crecimiento sostenido sin desperdicio. Cuando usamos Fibonacci en finanzas, simplemente tomamos prestado el algoritmo de la vida.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-logo">Math<span>Web</span></div>
+    <div class="footer-links">
+      <a href="../index.html">Inicio</a>
+      <a href="primos.html">Números Primos</a>
+      <a href="fibonacci.html">Fibonacci</a>
+      <a href="combinado.html">Combinado</a>
+    </div>
+    <p>Desafío Web 2025 · Fibonacci & Números Primos aplicados al mundo real</p>
+  </footer>
+</div>
+
+<script src="../js/global.js"></script>
+<script>
+// ── APP 1: AHORRO FIBONACCI ─────────────────────────────────
+function calcularAhorro() {
+  const meses = parseInt(document.getElementById('aho-meses').value);
+  const base  = parseFloat(document.getElementById('aho-base').value);
+  const meta  = parseFloat(document.getElementById('aho-meta').value) || 0;
+  const box   = document.getElementById('aho-result');
+  const wrap  = document.getElementById('aho-table-wrap');
+
+  if (!meses || meses < 2 || !base || base <= 0) {
+    box.innerHTML = '<span class="r-label">Error</span><span class="r-neg">Ingresa valores válidos.</span>';
+    wrap.style.display = 'none'; return;
+  }
+
+  // Fibonacci sin arrays: variables simples
+  let a = 0, b = base, total = 0;
+  const rows = [];
+  for (let mes = 1; mes <= meses; mes++) {
+    const deposito = mes === 1 ? b : (mes === 2 ? b : (() => { const tmp = a + b; a = b; b = tmp; return b; })());
+    if (mes <= 2) { if (mes === 2) a = base; }
+    total += deposito;
+    rows.push({ mes, deposito, total });
+  }
+
+  // Recalculate correctly
+  let fa = 0, fb = base, acc = 0;
+  const correctRows = [];
+  for (let mes = 1; mes <= meses; mes++) {
+    let dep;
+    if (mes === 1) { dep = fb; }
+    else if (mes === 2) { dep = fb; fa = fb; }
+    else { const tmp = fa + fb; fa = fb; fb = tmp; dep = fb; }
+    acc += dep;
+    correctRows.push({ mes, deposito: dep, total: acc });
+  }
+
+  const finalTotal = correctRows[correctRows.length - 1].total;
+  const maxDep = correctRows[correctRows.length - 1].deposito;
+  const metaPct = meta > 0 ? Math.min((finalTotal / meta) * 100, 100) : null;
+
+  box.innerHTML = `
+    <span class="r-label">Resumen del plan de ahorro</span>
+    <span class="r-big" style="color:var(--fib-color)">${formatBs(finalTotal)} ahorrado en ${meses} meses</span>
+    <div style="margin-top:.5rem;font-size:.77rem;color:var(--text3);">
+      Depósito inicial: <span style="color:var(--text)">${formatBs(base)}</span> &nbsp;|&nbsp;
+      Último depósito: <span style="color:var(--text)">${formatBs(maxDep)}</span>
+      ${meta > 0 ? `&nbsp;|&nbsp; Meta: <span style="color:${finalTotal >= meta ? '#4ade80':'var(--gold)'}">${finalTotal >= meta ? '✓ Alcanzada' : (metaPct.toFixed(0) + '% completada')}</span>` : ''}
+    </div>
+    ${meta > 0 ? `<div class="progress-wrap" style="margin-top:.75rem;"><div class="progress-labels"><span>Progreso hacia meta</span><span>${metaPct.toFixed(0)}%</span></div><div class="progress-bar"><div class="progress-fill pf-fib" id="aho-prog" style="width:${metaPct}%"></div></div></div>` : ''}
+  `;
+
+  // Build table
+  let tableHTML = `<table class="data-table"><thead><tr><th>Mes</th><th>Depósito (Bs.)</th><th>Total acumulado</th></tr></thead><tbody>`;
+  correctRows.forEach(r => {
+    tableHTML += `<tr><td class="tc-gold">${r.mes}</td><td class="tc-fib">${r.deposito.toLocaleString('es-BO', {minimumFractionDigits:2})}</td><td>${r.total.toLocaleString('es-BO', {minimumFractionDigits:2})}</td></tr>`;
+  });
+  tableHTML += `<tr class="total-row"><td colspan="2">TOTAL AHORRADO</td><td class="tc-fib">${finalTotal.toLocaleString('es-BO',{minimumFractionDigits:2})}</td></tr></tbody></table>`;
+  wrap.innerHTML = tableHTML;
+  wrap.style.display = 'block';
+  showToast(`Plan calculado: ${formatBs(finalTotal)} en ${meses} meses`);
+}
+
+// ── APP 2: POBLACIÓN ────────────────────────────────────────
+function simularPoblacion() {
+  const etapas  = parseInt(document.getElementById('pob-etapas').value);
+  const especie = document.getElementById('pob-especie').value;
+  const box     = document.getElementById('pob-result');
+  const chipsEl = document.getElementById('pob-chips');
+  const statsDiv = document.getElementById('pob-stats');
+
+  if (!etapas || etapas < 2) {
+    box.innerHTML = '<span class="r-label">Error</span><span class="r-neg">Ingresa al menos 2 etapas.</span>';
+    return;
+  }
+
+  const labels = { conejo:'parejas de conejos', bacteria:'colonias', abeja:'ancestros del macho', planta:'brotes' };
+  const icons  = { conejo:'🐇', bacteria:'🦠', abeja:'🐝', planta:'🌿' };
+
+  // Fibonacci sin arrays: variables simples
+  let a = 0, b = 1, seq = [0, 1];
+  for (let i = 2; i <= etapas; i++) { const tmp = a + b; a = b; b = tmp; seq.push(b); }
+  const fib = seq.slice(1, etapas + 1); // start from f(1)
+
+  const finalPop = fib[fib.length - 1];
+  const prevPop  = fib[fib.length - 2];
+  const ratio    = prevPop > 0 ? (finalPop / prevPop).toFixed(4) : '—';
+  const phiDiff  = prevPop > 0 ? Math.abs(finalPop / prevPop - 1.6180339887) : 1;
+  const convergePct = Math.max(0, (1 - phiDiff) * 100);
+
+  box.innerHTML = `
+    <span class="r-label">Proyección: ${labels[especie]} — ${etapas} etapas</span>
+    <span class="r-big" style="color:var(--fib-color)">${icons[especie]} ${finalPop.toLocaleString()} ${labels[especie]} en etapa ${etapas}</span>
+    <div style="margin-top:.5rem;font-size:.76rem;color:var(--text3);">
+      Crecimiento: etapa ${etapas-1} → etapa ${etapas} = ×${ratio} (φ ≈ 1.6180)
+    </div>
+  `;
+
+  // Chips con la secuencia
+  chipsEl.innerHTML = '';
+  fib.slice(0, Math.min(fib.length, 20)).forEach((v, i) => {
+    const chip = document.createElement('span');
+    chip.className = 'chip cf';
+    chip.style.animationDelay = (i * 30) + 'ms';
+    chip.textContent = v.toLocaleString();
+    chipsEl.appendChild(chip);
+  });
+  if (fib.length > 20) {
+    const more = document.createElement('span');
+    more.className = 'chip'; more.textContent = `+${fib.length - 20} más…`;
+    chipsEl.appendChild(more);
+  }
+
+  document.getElementById('pob-final').textContent = finalPop.toLocaleString();
+  document.getElementById('pob-ratio').textContent = ratio;
+  document.getElementById('pob-phi-pct').textContent = convergePct.toFixed(1) + '%';
+  statsDiv.style.display = 'block';
+  setProgress('pob-fill', convergePct);
+  showToast(`${icons[especie]} Etapa ${etapas}: ${finalPop.toLocaleString()} ${labels[especie]}`);
+}
+
+document.getElementById('aho-meses').addEventListener('keydown', e => { if (e.key === 'Enter') calcularAhorro(); });
+document.getElementById('pob-etapas').addEventListener('keydown', e => { if (e.key === 'Enter') simularPoblacion(); });
+</script>
+</body>
+</html>

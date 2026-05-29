@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathWeb — Fibonacci & Números Primos</title>
+  <meta name="description" content="Explorador interactivo de Fibonacci y Números Primos aplicados a problemas del mundo real." />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∞</text></svg>" />
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">Math<span>Web</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Inicio</a></li>
+    <li class="nav-dropdown">
+      <a href="#">Números Primos ▾</a>
+      <div class="dropdown-menu">
+        <a href="pages/primos.html#clave">🔐 Verificador de Clave <span class="tag tag-prime">Seguridad</span></a>
+        <a href="pages/primos.html#rsa">🧮 Generador RSA <span class="tag tag-prime">Cifrado</span></a>
+      </div>
+    </li>
+    <li class="nav-dropdown">
+      <a href="#">Fibonacci ▾</a>
+      <div class="dropdown-menu">
+        <a href="pages/fibonacci.html#ahorro">💰 Ahorro Progresivo <span class="tag tag-fib">Finanzas</span></a>
+        <a href="pages/fibonacci.html#poblacion">🐇 Crecimiento Poblacional <span class="tag tag-fib">Biología</span></a>
+      </div>
+    </li>
+    <li class="nav-dropdown">
+      <a href="#">Combinado ▾</a>
+      <div class="dropdown-menu">
+        <a href="pages/combinado.html#explorer">🔍 Explorador F+P <span class="tag tag-combo">Análisis</span></a>
+        <a href="pages/combinado.html#golden">🌀 Espiral Áurea Prima <span class="tag tag-combo">Geometría</span></a>
+      </div>
+    </li>
+  </ul>
+  <button class="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu">
+  <a href="index.html">🏠 Inicio</a>
+  <div class="mob-section">Números Primos</div>
+  <a href="pages/primos.html#clave">🔐 Verificador de Clave</a>
+  <a href="pages/primos.html#rsa">🧮 Generador RSA</a>
+  <div class="mob-section">Fibonacci</div>
+  <a href="pages/fibonacci.html#ahorro">💰 Ahorro Progresivo</a>
+  <a href="pages/fibonacci.html#poblacion">🐇 Crecimiento Poblacional</a>
+  <div class="mob-section">Combinado</div>
+  <a href="pages/combinado.html#explorer">🔍 Explorador F+P</a>
+  <a href="pages/combinado.html#golden">🌀 Espiral Áurea Prima</a>
+</div>
+
+<div class="page-wrapper">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">✦ Matemáticas aplicadas al mundo real</div>
+    <h1>Donde los números<br><span class="gold">revelan patrones</span><br><span class="cyan">ocultos</span></h1>
+    <p>Explora cómo la serie de Fibonacci y los números primos resuelven problemas reales: desde cifrado de datos hasta crecimiento biológico y diseño natural.</p>
+
+    <div class="hero-cards">
+      <a href="pages/primos.html" class="hero-card c-prime">
+        <div class="card-icon">🔐</div>
+        <div class="card-label">Números Primos</div>
+        <div class="card-sub">seguridad · cifrado</div>
+      </a>
+      <a href="pages/fibonacci.html" class="hero-card c-fib">
+        <div class="card-icon">🌿</div>
+        <div class="card-label">Fibonacci</div>
+        <div class="card-sub">finanzas · biología</div>
+      </a>
+      <a href="pages/combinado.html" class="hero-card c-combo">
+        <div class="card-icon">🌀</div>
+        <div class="card-label">Combinado</div>
+        <div class="card-sub">análisis · geometría</div>
+      </a>
+    </div>
+
+    <div class="hero-scroll">
+      <span>Explorar</span>
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- CONCEPTS -->
+  <section class="section">
+    <p class="sec-sub reveal">¿Qué encontrarás aquí?</p>
+    <h2 class="sec-title reveal">Matemáticas con propósito</h2>
+
+    <div class="concept-grid">
+      <div class="concept-card cc-prime reveal">
+        <div class="cc-icon">🔐</div>
+        <h3>Números Primos</h3>
+        <p>Los números que solo son divisibles por 1 y por sí mismos forman la base del cifrado moderno. RSA, HTTPS y las claves bancarias dependen de ellos. Son los "átomos" de la aritmética.</p>
+      </div>
+      <div class="concept-card cc-fib reveal">
+        <div class="cc-icon">🌿</div>
+        <h3>Serie de Fibonacci</h3>
+        <p>0, 1, 1, 2, 3, 5, 8… Una secuencia donde cada número es la suma de los dos anteriores. Aparece en pétalos de flores, conchas de nautilo, galaxias espirales y estrategias de ahorro.</p>
+      </div>
+      <div class="concept-card cc-combo reveal">
+        <div class="cc-icon">🌀</div>
+        <h3>La Intersección</h3>
+        <p>¿Cuántos números de Fibonacci son también primos? ¿Qué patrones emergen al combinar ambas secuencias? La intersección revela conexiones profundas y sorprendentes entre orden y aleatoriedad.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS SECTION -->
+  <div style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="section" style="padding:50px 2rem;">
+      <div class="stats-row reveal">
+        <div class="stat-item">
+          <span class="stat-value" style="color:var(--prime-color)" id="cnt-primes">0</span>
+          <span class="stat-label">Primos &lt; 100</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" style="color:var(--fib-color)" id="cnt-fibs">0</span>
+          <span class="stat-label">Términos Fib. mostrados</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" style="color:var(--combo-color)" id="cnt-combo">0</span>
+          <span class="stat-label">Primos de Fibonacci</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" style="color:var(--gold)" id="cnt-phi">0</span>
+          <span class="stat-label">Razón Áurea × 1000</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK DEMO -->
+  <section class="section">
+    <p class="sec-sub reveal">Prueba rápida</p>
+    <h2 class="sec-title reveal">¿Es primo tu número?</h2>
+    <div style="max-width:420px;margin-top:2rem;" class="reveal">
+      <div class="form-group">
+        <label for="quick-num">Ingresa un número</label>
+        <input type="number" id="quick-num" placeholder="Ej: 97" min="2" max="99999" />
+      </div>
+      <button class="btn btn-gold btn-full" onclick="quickCheck()">✦ Verificar ahora</button>
+      <div class="result-box" id="quick-result">
+        <span class="r-label">Resultado</span>
+        <span style="color:var(--text3);font-size:.82rem;">Ingresa un número para comenzar…</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAVIGATE -->
+  <section class="section" style="padding-top:0;">
+    <p class="sec-sub reveal">Explorar por tema</p>
+    <h2 class="sec-title reveal">Elige tu camino</h2>
+    <div class="concept-grid" style="margin-top:1.5rem;">
+      <a href="pages/primos.html" style="text-decoration:none;">
+        <div class="concept-card cc-prime reveal" style="cursor:pointer;height:100%">
+          <div class="cc-icon">🔐</div>
+          <h3 style="color:var(--prime-color)">Números Primos</h3>
+          <p>Verificador de seguridad y simulador de cifrado RSA. Descubre cómo los primos protegen tus datos.</p>
+          <div style="margin-top:1rem;font-family:'DM Mono',monospace;font-size:.78rem;color:var(--prime-color);">Ver aplicaciones →</div>
+        </div>
+      </a>
+      <a href="pages/fibonacci.html" style="text-decoration:none;">
+        <div class="concept-card cc-fib reveal" style="cursor:pointer;height:100%">
+          <div class="cc-icon">🌿</div>
+          <h3 style="color:var(--fib-color)">Fibonacci</h3>
+          <p>Calculadora de ahorro progresivo y simulador de crecimiento poblacional basados en la secuencia.</p>
+          <div style="margin-top:1rem;font-family:'DM Mono',monospace;font-size:.78rem;color:var(--fib-color);">Ver aplicaciones →</div>
+        </div>
+      </a>
+      <a href="pages/combinado.html" style="text-decoration:none;">
+        <div class="concept-card cc-combo reveal" style="cursor:pointer;height:100%">
+          <div class="cc-icon">🌀</div>
+          <h3 style="color:var(--combo-color)">Fibonacci + Primos</h3>
+          <p>Explorador de primos de Fibonacci y visualizador de la espiral áurea con detección de primos.</p>
+          <div style="margin-top:1rem;font-family:'DM Mono',monospace;font-size:.78rem;color:var(--combo-color);">Ver aplicaciones →</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">Math<span>Web</span></div>
+    <div class="footer-links">
+      <a href="index.html">Inicio</a>
+      <a href="pages/primos.html">Números Primos</a>
+      <a href="pages/fibonacci.html">Fibonacci</a>
+      <a href="pages/combinado.html">Combinado</a>
+    </div>
+    <p>Desafío Web 2025 · Fibonacci & Números Primos aplicados al mundo real</p>
+  </footer>
+
+</div><!-- .page-wrapper -->
+
+<script src="js/global.js"></script>
+<script>
+function quickCheck() {
+  const val = parseInt(document.getElementById('quick-num').value);
+  const box = document.getElementById('quick-result');
+  if (!val || val < 2) {
+    box.innerHTML = '<span class="r-label">Error</span><span class="r-neg">Ingresa un número mayor o igual a 2.</span>';
+    return;
+  }
+  const prime = isPrime(val);
+  // Factores
+  const factors = [];
+  for (let i = 2; i <= val; i++) if (val % i === 0) factors.push(i);
+
+  // Fibonacci check
+  let fib = false;
+  let a = 0, b = 1;
+  while (b < val) { const tmp = b; b = a + b; a = tmp; }
+  fib = (b === val || a === val || val === 0 || val === 1);
+
+  box.innerHTML = `
+    <span class="r-label">Resultado para ${val.toLocaleString()}</span>
+    <span class="r-big ${prime ? 'r-pos' : 'r-neg'}">${prime ? '✓ Es número primo' : '✗ No es número primo'}</span>
+    <div style="margin-top:.6rem;font-size:.78rem;color:var(--text3);">
+      Divisores: <span style="color:var(--text2)">${factors.join(', ')}</span> &nbsp;|&nbsp;
+      ¿Es Fibonacci? <span style="${fib ? 'color:var(--fib-color)' : 'color:var(--text3)'}">${fib ? 'Sí 🌿' : 'No'}</span>
+    </div>
+  `;
+  showToast(prime ? `${val} es primo ✓` : `${val} no es primo`);
+}
+document.getElementById('quick-num').addEventListener('keydown', e => { if (e.key === 'Enter') quickCheck(); });
+
+// Animate stats on load
+document.addEventListener('DOMContentLoaded', () => {
+  const obs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      animateCount(document.getElementById('cnt-primes'), 25);
+      animateCount(document.getElementById('cnt-fibs'), 20);
+      animateCount(document.getElementById('cnt-combo'), 7);
+      animateCount(document.getElementById('cnt-phi'), 1618, 1200, 0);
+      obs.disconnect();
+    }
+  }, { threshold: .5 });
+  obs.observe(document.getElementById('cnt-primes'));
+});
+</script>
+</body>
+</html>

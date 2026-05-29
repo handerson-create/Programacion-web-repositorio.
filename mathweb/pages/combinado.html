@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fibonacci + Primos — MathWeb</title>
+  <meta name="description" content="Explorador de números de Fibonacci que son primos y visualizador de espiral áurea prima." />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <style>
+    canvas.viz-canvas {
+      width: 100%;
+      max-width: 380px;
+      border-radius: var(--radius);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: block;
+      margin: 1rem auto 0;
+    }
+  </style>
+</head>
+<body class="combo-page">
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="../index.html" class="nav-logo">Math<span>Web</span></a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Inicio</a></li>
+    <li class="nav-dropdown">
+      <a href="#">Números Primos ▾</a>
+      <div class="dropdown-menu">
+        <a href="primos.html#clave">🔐 Verificador de Clave <span class="tag tag-prime">Seguridad</span></a>
+        <a href="primos.html#rsa">🧮 Generador RSA <span class="tag tag-prime">Cifrado</span></a>
+      </div>
+    </li>
+    <li class="nav-dropdown">
+      <a href="#">Fibonacci ▾</a>
+      <div class="dropdown-menu">
+        <a href="fibonacci.html#ahorro">💰 Ahorro Progresivo <span class="tag tag-fib">Finanzas</span></a>
+        <a href="fibonacci.html#poblacion">🐇 Crecimiento Poblacional <span class="tag tag-fib">Biología</span></a>
+      </div>
+    </li>
+    <li class="nav-dropdown">
+      <a href="#" class="active">Combinado ▾</a>
+      <div class="dropdown-menu">
+        <a href="#explorer">🔍 Explorador F+P <span class="tag tag-combo">Análisis</span></a>
+        <a href="#golden">🌀 Espiral Áurea Prima <span class="tag tag-combo">Geometría</span></a>
+      </div>
+    </li>
+  </ul>
+  <button class="hamburger" aria-label="Menú"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu">
+  <a href="../index.html">🏠 Inicio</a>
+  <div class="mob-section">Números Primos</div>
+  <a href="primos.html#clave">🔐 Verificador de Clave</a>
+  <a href="primos.html#rsa">🧮 Generador RSA</a>
+  <div class="mob-section">Fibonacci</div>
+  <a href="fibonacci.html#ahorro">💰 Ahorro Progresivo</a>
+  <a href="fibonacci.html#poblacion">🐇 Crecimiento Poblacional</a>
+  <div class="mob-section">Combinado</div>
+  <a href="#explorer">🔍 Explorador F+P</a>
+  <a href="#golden">🌀 Espiral Áurea Prima</a>
+</div>
+
+<div class="page-wrapper">
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <h1>🌀 <span style="color:var(--fib-color)">Fibonacci</span> + <span style="color:var(--prime-color)">Primos</span></h1>
+    <p>Cuando la secuencia natural del universo se encuentra con los números indivisibles, emergen patrones fascinantes que conectan las matemáticas más profundas con el mundo real.</p>
+    <div class="accent-bar ab-combo"></div>
+  </div>
+
+  <!-- CONTEXT -->
+  <section class="section">
+    <p class="sec-sub reveal">La intersección fascinante</p>
+    <h2 class="sec-title reveal">¿Cuántos Fibonacci son también primos?</h2>
+    <div class="concept-grid">
+      <div class="concept-card cc-combo reveal">
+        <div class="cc-icon">🔍</div>
+        <h3>Primos de Fibonacci</h3>
+        <p>Un número primo de Fibonacci (o primo Fibonacci) es aquel que pertenece a ambas secuencias simultáneamente. Los primeros son: 2, 3, 5, 13, 89, 233, 1597… Son extremadamente raros y teóricamente infinitos (conjetura no probada).</p>
+      </div>
+      <div class="concept-card cc-combo reveal">
+        <div class="cc-icon">🌀</div>
+        <h3>La Espiral Áurea</h3>
+        <p>Al trazar cuadrados con lados de longitud Fibonacci y unirlos con arcos, se forma la espiral áurea. Cuando los lados son primos, la espiral exhibe propiedades geométricas únicas relacionadas con la distribución de Gauss en números primos.</p>
+      </div>
+      <div class="concept-card cc-combo reveal">
+        <div class="cc-icon">🛡️</div>
+        <h3>Aplicación en Cripto</h3>
+        <p>Los primos de Fibonacci se estudian para generar secuencias pseudoaleatorias de alta calidad. Su doble naturaleza (Fibonacci + primo) los hace útiles en teoría de números aplicada a criptografía avanzada.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPS -->
+  <div class="app-section">
+    <div class="app-inner">
+
+      <!-- APP 1: EXPLORADOR F+P -->
+      <div class="app-card reveal" id="explorer">
+        <div class="app-card-header">
+          <span class="ach-num">01</span>
+          <div class="ach-info">
+            <h2>🔍 Explorador Fibonacci–Primo</h2>
+            <p>Genera una secuencia Fibonacci y detecta qué valores son también números primos</p>
+          </div>
+          <div class="dot dot-combo"></div>
+        </div>
+        <div class="app-card-body">
+          <div class="app-context">
+            <span class="ctx-title">Problema real</span>
+            <p>En criptografía avanzada, se usan secuencias de números que combinan propiedades de Fibonacci y primos para generar claves con propiedades pseudoaleatorias superiores. Identificar cuáles términos de Fibonacci son primos permite construir generadores de números seguros con una estructura matemática doble.</p>
+            <div class="algo-box ab-c">
+              <strong>Algoritmo combinado:</strong><br/>
+              1. Generar F(0)…F(n) con Fibonacci<br/>
+              2. Para cada F(i): verificar si es primo<br/>
+              3. Clasificar en: solo-Fib / primo-Fib / primo-normal<br/>
+              4. Calcular densidad: primos-Fib / total-Fib<br/>
+              <strong>Propiedad:</strong> F(n) primo → n primo (excepto n=4)
+            </div>
+            <p style="margin-top:1rem;">La propiedad inversa (si F(n) es primo entonces n es primo) es parcialmente verdadera, lo que crea un filtro matemático doble para detección de primos especiales.</p>
+          </div>
+          <div class="app-interactive">
+            <span class="ctx-title">Explorador interactivo</span>
+            <div class="form-group">
+              <label for="exp-terminos">Número de términos a generar</label>
+              <input type="number" id="exp-terminos" placeholder="Ej: 20" min="3" max="40" value="20" />
+            </div>
+            <div class="form-group">
+              <label for="exp-filtro">Mostrar</label>
+              <select id="exp-filtro">
+                <option value="all">Todos los términos</option>
+                <option value="primos">Solo los que son primos</option>
+                <option value="no-primos">Solo los que NO son primos</option>
+              </select>
+            </div>
+            <button class="btn btn-combo btn-full" onclick="explorarFibPrimos()">🔍 Explorar secuencia</button>
+
+            <div class="result-box" id="exp-result">
+              <span class="r-label">Resultados del análisis</span>
+              <span style="color:var(--text3);font-size:.82rem;">Configura los parámetros y explora…</span>
+            </div>
+
+            <div id="exp-chips" class="chip-wrap" style="margin-top:.5rem;"></div>
+
+            <div id="exp-stats" style="display:none;">
+              <div class="stats-row">
+                <div class="stat-item">
+                  <span class="stat-value" id="es-total" style="color:var(--fib-color)">—</span>
+                  <span class="stat-label">Total Fib.</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-value" id="es-primos" style="color:var(--prime-color)">—</span>
+                  <span class="stat-label">Son primos</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-value" id="es-densidad" style="color:var(--combo-color)">—</span>
+                  <span class="stat-label">Densidad</span>
+                </div>
+              </div>
+              <div class="progress-wrap" style="margin-top:.9rem;">
+                <div class="progress-labels"><span>Proporción de Fibonacci que son primos</span><span id="es-pct"></span></div>
+                <div class="progress-bar"><div class="progress-fill pf-combo" id="es-fill"></div></div>
+              </div>
+            </div>
+
+            <div id="exp-table-wrap" style="display:none;margin-top:1rem;overflow-x:auto;max-height:240px;overflow-y:auto;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- APP 2: ESPIRAL ÁUREA PRIMA -->
+      <div class="app-card reveal" id="golden">
+        <div class="app-card-header">
+          <span class="ach-num">02</span>
+          <div class="ach-info">
+            <h2>🌀 Espiral Áurea con Primos Destacados</h2>
+            <p>Visualiza la espiral de Fibonacci e identifica en ella los términos que son números primos</p>
+          </div>
+          <div class="dot dot-combo"></div>
+        </div>
+        <div class="app-card-body">
+          <div class="app-context">
+            <span class="ctx-title">Problema real</span>
+            <p>En diseño generativo y arquitectura computacional, la espiral de Fibonacci se usa para crear composiciones visualmente armónicas. Destacar los puntos "primo" dentro de la espiral revela una estructura de distribución que se usa en algoritmos de layout para interfaces, en el diseño de antenas helicoidales y en teoría de cristalización de materiales.</p>
+            <div class="algo-box ab-c">
+              <strong>Algoritmo de espiral:</strong><br/>
+              φ = (1 + √5) / 2 ≈ 1.618<br/>
+              Para cada término F(n):<br/>
+              &nbsp;&nbsp;ángulo = n × φ × 2π<br/>
+              &nbsp;&nbsp;radio = √F(n) × escala<br/>
+              &nbsp;&nbsp;x = cx + cos(ángulo) × radio<br/>
+              &nbsp;&nbsp;y = cy + sin(ángulo) × radio<br/>
+              Si F(n) es primo → punto resaltado
+            </div>
+            <p style="margin-top:1rem;">Esta distribución en ángulo dorado garantiza que los puntos nunca formen líneas rectas, maximizando el espacio visual — el mismo principio que usan las flores para distribuir semillas.</p>
+          </div>
+          <div class="app-interactive">
+            <span class="ctx-title">Visualizador animado</span>
+            <div class="form-group">
+              <label for="spi-terms">Términos a visualizar</label>
+              <input type="number" id="spi-terms" placeholder="Ej: 30" min="5" max="50" value="30" />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">
+              <div class="form-group">
+                <label for="spi-speed">Velocidad animación</label>
+                <select id="spi-speed">
+                  <option value="80">Lenta</option>
+                  <option value="40" selected>Normal</option>
+                  <option value="15">Rápida</option>
+                  <option value="0">Instantánea</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="spi-mode">Modo visual</label>
+                <select id="spi-mode">
+                  <option value="spiral">Espiral</option>
+                  <option value="polar">Distribución polar</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-combo btn-full" onclick="iniciarEspiral()">🌀 Animar espiral</button>
+
+            <canvas id="spiral-canvas" class="viz-canvas" width="360" height="360"></canvas>
+
+            <div style="display:flex;gap:.75rem;margin-top:.75rem;font-size:.73rem;font-family:'DM Mono',monospace;">
+              <span style="color:var(--combo-color);">● Primo-Fibonacci</span>
+              <span style="color:var(--fib-color);">● Solo Fibonacci</span>
+              <span style="color:var(--text3);">— Línea de espiral</span>
+            </div>
+
+            <div class="result-box" id="spi-result" style="margin-top:.75rem;">
+              <span class="r-label">Estadísticas de la espiral</span>
+              <span style="color:var(--text3);font-size:.82rem;">Presiona animar para comenzar…</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CONCLUSION -->
+  <section class="section">
+    <p class="sec-sub reveal">El gran patrón</p>
+    <h2 class="sec-title reveal">Conclusión</h2>
+    <div class="concept-card reveal" style="max-width:700px;border-left:3px solid var(--combo-color);border-top:none;border-radius:0 var(--radius) var(--radius) 0;">
+      <p style="color:var(--text2);font-size:.93rem;line-height:1.8;">La intersección entre Fibonacci y los números primos es una de las más bellas en matemáticas: dos estructuras aparentemente distintas —una generada por suma, la otra por indivisibilidad— se cruzan en puntos que los matemáticos aún no comprenden del todo. La conjetura de que existen <strong style="color:var(--text)">infinitos primos de Fibonacci</strong> sigue sin demostrarse. Estamos ante preguntas abiertas que conectan el patrón del girasol con la seguridad de tus datos.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-logo">Math<span>Web</span></div>
+    <div class="footer-links">
+      <a href="../index.html">Inicio</a>
+      <a href="primos.html">Números Primos</a>
+      <a href="fibonacci.html">Fibonacci</a>
+      <a href="combinado.html">Combinado</a>
+    </div>
+    <p>Desafío Web 2025 · Fibonacci & Números Primos aplicados al mundo real</p>
+  </footer>
+</div>
+
+<script src="../js/global.js"></script>
+<script>
+// ── APP 1: EXPLORADOR FIBONACCI + PRIMOS ────────────────────
+function explorarFibPrimos() {
+  const n      = parseInt(document.getElementById('exp-terminos').value);
+  const filtro = document.getElementById('exp-filtro').value;
+  const box    = document.getElementById('exp-result');
+  const chipsEl= document.getElementById('exp-chips');
+  const statsDiv=document.getElementById('exp-stats');
+  const tableWrap=document.getElementById('exp-table-wrap');
+
+  if (!n || n < 3) { box.innerHTML='<span class="r-label">Error</span><span class="r-neg">Mínimo 3 términos.</span>'; return; }
+
+  // Generate Fibonacci without arrays (use accumulator)
+  const terms = [];
+  let fa = 0, fb = 1;
+  terms.push({i:0, val:0}); terms.push({i:1, val:1});
+  for (let i = 2; i < n; i++) { const tmp = fa + fb; fa = fb; fb = tmp; terms.push({i, val:fb}); }
+
+  const analyzed = terms.map(t => ({ ...t, prime: t.val >= 2 && isPrime(t.val) }));
+  const primeCount = analyzed.filter(t => t.prime).length;
+  const density = ((primeCount / n) * 100).toFixed(1);
+
+  const filtered = filtro === 'primos' ? analyzed.filter(t => t.prime)
+                 : filtro === 'no-primos' ? analyzed.filter(t => !t.prime)
+                 : analyzed;
+
+  const biggest = analyzed.filter(t=>t.prime).pop();
+
+  box.innerHTML = `
+    <span class="r-label">Análisis: ${n} términos de Fibonacci</span>
+    <span class="r-big" style="color:var(--combo-color)">${primeCount} de ${n} términos son primos (${density}%)</span>
+    <div style="margin-top:.5rem;font-size:.76rem;color:var(--text3);">
+      Mayor primo-Fibonacci encontrado: <span style="color:var(--combo-color)">${biggest ? biggest.val.toLocaleString() : '2'} (F${biggest ? biggest.i : 3})</span>
+    </div>
+  `;
+
+  // Chips
+  chipsEl.innerHTML = '';
+  filtered.slice(0, 30).forEach((t, idx) => {
+    const chip = document.createElement('span');
+    chip.style.animationDelay = (idx * 25) + 'ms';
+    chip.className = 'chip ' + (t.prime ? 'cc' : 'cf');
+    chip.title = `F(${t.i}) = ${t.val} — ${t.prime ? 'PRIMO' : 'compuesto'}`;
+    chip.textContent = t.val.toLocaleString();
+    chipsEl.appendChild(chip);
+  });
+  if (filtered.length > 30) {
+    const m = document.createElement('span'); m.className='chip'; m.textContent=`+${filtered.length-30}…`; chipsEl.appendChild(m);
+  }
+
+  // Stats
+  document.getElementById('es-total').textContent = n;
+  document.getElementById('es-primos').textContent = primeCount;
+  document.getElementById('es-densidad').textContent = density + '%';
+  document.getElementById('es-pct').textContent = density + '%';
+  statsDiv.style.display = 'block';
+  setProgress('es-fill', parseFloat(density));
+
+  // Table
+  let html = `<table class="data-table"><thead><tr><th>Índice</th><th>F(n)</th><th>¿Primo?</th><th>Divisores</th></tr></thead><tbody>`;
+  filtered.forEach(t => {
+    const divs = [];
+    for (let i = 2; i <= Math.min(t.val, 100); i++) if (t.val % i === 0) divs.push(i);
+    html += `<tr>
+      <td class="tc-gold">F(${t.i})</td>
+      <td class="${t.prime ? 'tc-combo' : 'tc-fib'}">${t.val.toLocaleString()}</td>
+      <td><span style="color:${t.prime ? 'var(--combo-color)':'var(--text3)'}">${t.prime ? '✓ Primo' : '—'}</span></td>
+      <td style="color:var(--text3);font-size:.72rem;">${divs.length > 0 && !t.prime ? divs.slice(0,4).join(', ') + (divs.length>4?'…':'') : (t.prime ? '1, '+t.val : '1')}</td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  tableWrap.innerHTML = html;
+  tableWrap.style.display = 'block';
+  showToast(`${primeCount} primos en ${n} términos Fibonacci`);
+}
+
+// ── APP 2: ESPIRAL ──────────────────────────────────────────
+let spiralAnim = null;
+function iniciarEspiral() {
+  if (spiralAnim) { clearTimeout(spiralAnim); spiralAnim = null; }
+
+  const n     = Math.min(parseInt(document.getElementById('spi-terms').value) || 30, 50);
+  const speed = parseInt(document.getElementById('spi-speed').value);
+  const mode  = document.getElementById('spi-mode').value;
+  const canvas= document.getElementById('spiral-canvas');
+  const ctx   = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W/2, cy = H/2;
+  const PHI = (1 + Math.sqrt(5)) / 2;
+
+  // Generate terms
+  const terms = [{i:0,val:0},{i:1,val:1}];
+  let fa=0,fb=1;
+  for(let i=2;i<n;i++){const tmp=fa+fb;fa=fb;fb=tmp;terms.push({i,val:fb});}
+
+  const analyzed = terms.map(t=>({...t, prime: t.val>=2 && isPrime(t.val)}));
+  const maxVal = Math.max(...analyzed.map(t=>t.val));
+  const scale  = Math.min(cx, cy) * 0.88;
+
+  ctx.clearRect(0,0,W,H);
+
+  // Draw grid
+  ctx.strokeStyle='rgba(42,49,85,0.4)'; ctx.lineWidth=1;
+  for(let r=scale*0.25;r<=scale;r+=scale*0.25){
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.stroke();
+  }
+
+  let drawn = 0;
+  const prevPoints = [];
+
+  function drawPoint(idx) {
+    if (idx >= analyzed.length) {
+      // Final stats
+      const pcnt = analyzed.filter(t=>t.prime).length;
+      document.getElementById('spi-result').innerHTML = `
+        <span class="r-label">Espiral completada — ${n} términos</span>
+        <span class="r-big" style="color:var(--combo-color)">${pcnt} puntos primo-Fibonacci destacados</span>
+        <div style="margin-top:.4rem;font-size:.75rem;color:var(--text3);">φ = ${PHI.toFixed(6)} · Ángulo dorado: ${(PHI*360).toFixed(2)}°</div>
+      `;
+      return;
+    }
+
+    const t = analyzed[idx];
+    const angle = t.i * PHI * Math.PI * 2;
+    let r;
+    if (mode === 'polar') {
+      r = (t.i / n) * scale;
+    } else {
+      r = Math.sqrt(t.i / n) * scale;
+    }
+    const x = cx + Math.cos(angle) * r;
+    const y = cy + Math.sin(angle) * r;
+
+    // Draw line to prev
+    if (prevPoints.length > 0 && idx > 1) {
+      const prev = prevPoints[prevPoints.length - 1];
+      ctx.beginPath();
+      ctx.moveTo(prev.x, prev.y);
+      ctx.lineTo(x, y);
+      ctx.strokeStyle = 'rgba(59,232,224,0.12)';
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+    }
+    prevPoints.push({x, y});
+
+    // Draw point
+    const isCombo = t.prime;
+    const size = isCombo ? 7 : (t.val === 0 || t.val === 1 ? 3 : 4.5);
+    ctx.beginPath();
+    ctx.arc(x, y, size, 0, Math.PI*2);
+
+    if (isCombo) {
+      ctx.fillStyle = 'rgba(199,125,255,0.9)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(199,125,255,0.5)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      // Glow ring
+      ctx.beginPath();
+      ctx.arc(x, y, size + 4, 0, Math.PI*2);
+      ctx.strokeStyle = 'rgba(199,125,255,0.2)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = t.val >= 2 ? 'rgba(107,203,255,0.7)' : 'rgba(107,203,255,0.35)';
+      ctx.fill();
+    }
+
+    // Label for primes
+    if (isCombo && t.val < 10000) {
+      ctx.fillStyle = 'rgba(199,125,255,0.85)';
+      ctx.font = `bold 9px 'DM Mono', monospace`;
+      ctx.textAlign = x > cx ? 'left' : 'right';
+      ctx.fillText(t.val.toLocaleString(), x + (x > cx ? 9 : -9), y + 3);
+    }
+
+    if (speed === 0) {
+      drawPoint(idx + 1);
+    } else {
+      spiralAnim = setTimeout(() => drawPoint(idx + 1), speed);
+    }
+  }
+
+  drawPoint(0);
+}
+
+document.getElementById('exp-terminos').addEventListener('keydown', e => { if(e.key==='Enter') explorarFibPrimos(); });
+document.getElementById('spi-terms').addEventListener('keydown', e => { if(e.key==='Enter') iniciarEspiral(); });
+
+// Auto-draw on load
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => iniciarEspiral(), 800);
+});
+</script>
+</body>
+</html>
